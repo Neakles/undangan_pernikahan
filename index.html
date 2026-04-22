@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  background: #f8f5f2;
+}
+
+.container {
+  padding: 40px;
+}
+
+h1 { font-size: 2.5em; }
+
+button {
+  padding: 12px 25px;
+  font-size: 16px;
+  border: none;
+  background: #c89b3c;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hidden { display: none; }
+</style>
+</head>
+
+<body>
+
+<div id="cover" class="container">
+  <h2>Undangan Pernikahan</h2>
+  <p>Kepada Yth:</p>
+  <h3 id="guestName">Tamu Undangan</h3>
+
+  <button onclick="openInvite()">Buka Undangan</button>
+</div>
+
+<div id="content" class="container hidden">
+  <h1>Ahmad & Pasangan</h1>
+  <p>20 Mei 2026</p>
+
+  <h3>Menuju Hari Bahagia:</h3>
+  <p id="countdown"></p>
+</div>
+
+<audio id="music" src="music.mp3"></audio>
+
+<script>
+// Ambil nama dari URL
+const urlParams = new URLSearchParams(window.location.search);
+const guest = urlParams.get('to');
+
+if (guest) {
+  document.getElementById('guestName').innerText = decodeURIComponent(guest);
+}
+
+// buka undangan
+function openInvite() {
+  document.getElementById('cover').classList.add('hidden');
+  document.getElementById('content').classList.remove('hidden');
+  document.getElementById('music').play();
+}
+
+// countdown
+const targetDate = new Date("May 20, 2026 10:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = targetDate - now;
+
+  const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const m = Math.floor((diff / (1000 * 60)) % 60);
+
+  document.getElementById("countdown").innerHTML =
+    d + " hari " + h + " jam " + m + " menit";
+}, 1000);
+</script>
+
+</body>
+</html>
